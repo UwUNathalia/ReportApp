@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="form_sent">Report sent! You earned %1$d points</string>
+    <string name="error_photo_required">Add a photo of the problem</string>
+    <string name="error_photo_load">The photo could not be loaded</string>
+    <string name="error_comment_too_long">Maximum 280 characters</string>
+</resources>

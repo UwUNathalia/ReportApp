@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="form_sent">¡Reporte enviado! Ganaste %1$d puntos</string>
+    <string name="error_photo_required">Agrega una foto del problema</string>
+    <string name="error_photo_load">No se pudo cargar la foto</string>
+    <string name="error_comment_too_long">Máximo 280 caracteres</string>
+</resources>
