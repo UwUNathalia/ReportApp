@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "346030260673",
+    "project_id": "reportapp-3c882",
+    "storage_bucket": "reportapp-3c882.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346030260673:android:0ea141a028059458aeaf40",
+        "android_client_info": {
+          "package_name": "com.importantpeople.reportapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbdoAd9E2m09NCm-k0fwuZB9tLD--CW4Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,15 +1,20 @@
 package com.importantpeople.reportapp.di
 
 import com.importantpeople.reportapp.data.repository.AuthRepository
-import com.importantpeople.reportapp.data.repository.FakeAuthRepository
 import com.importantpeople.reportapp.data.repository.FakeReportRepository
+import com.importantpeople.reportapp.data.repository.FakeUserRepository
+import com.importantpeople.reportapp.data.repository.FirebaseAuthRepository
 import com.importantpeople.reportapp.data.repository.ReportRepository
+import com.importantpeople.reportapp.data.repository.UserRepository
 
 /**
  * Punto único donde se crean los repositorios (inyección de dependencias manual).
- * Por ahora se usan datos de ejemplo; después solo se cambian aquí por Firebase.
+ * Gracias a MVVM, pasar de datos de ejemplo a Firebase solo cambia este archivo.
  */
 object ServiceLocator {
-    val authRepository: AuthRepository by lazy { FakeAuthRepository() }
+    val authRepository: AuthRepository by lazy { FirebaseAuthRepository() }
     val reportRepository: ReportRepository by lazy { FakeReportRepository() }
+    val userRepository: UserRepository by lazy {
+        FakeUserRepository(authRepository, reportRepository)
+    }
 }

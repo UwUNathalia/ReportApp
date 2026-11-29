@@ -9,29 +9,24 @@ estado de sus reportes.
 - Logan Alejandro Diaz Casas
 - Nicolas Moreno Fonseca
 
-## Estado: Avance (segunda entrega)
-Están todas las pantallas de la aplicación, hechas con **Jetpack Compose**, y la navegación entre
-ellas con **Navigation Compose**. Todavía no hay consumo de servicios (backend): los datos que se ven
-son de ejemplo.
+## Estado
+- Todas las pantallas en Jetpack Compose con Navigation Compose.
+- Arquitectura MVVM: pantallas (Vista) → ViewModels (StateFlow) → repositorios.
+- **Inicio de sesión y registro con Firebase Authentication.**
+- Reportes y perfil todavía con datos de ejemplo (se conectan a Firestore en las siguientes versiones).
 
-| Pantalla | Qué hace en el avance |
-|---|---|
-| Login | Formulario; el botón lleva al mapa |
-| Registro | Formulario; el botón lleva al mapa |
-| Mapa | Mapa de OpenStreetMap con el pin "Reportar aquí"; "Nuevo reporte" abre las opciones |
-| Opciones para agregar | Tipos de problema; al escoger uno se abre el formulario |
-| Crear reporte | Formulario con foto, tipo, comentario y ubicación; "Enviar" vuelve al mapa |
-| Mis reportes | Reportes de ejemplo; al tocar uno se abre el detalle |
-| Detalle del reporte | Reporte de ejemplo con el seguimiento de estado |
-| Perfil y recompensas | Puntos, nivel, insignias y ranking de ejemplo |
+## Configurar Firebase (obligatorio para compilar)
+1. Crear un proyecto en <https://console.firebase.google.com>.
+2. Agregar una app Android con el paquete `com.importantpeople.reportapp`.
+3. Descargar `google-services.json` y copiarlo en la carpeta `app/`.
+4. En **Authentication → Sign-in method**, activar **Correo electrónico/contraseña**.
+5. En **Firestore Database**, crear la base de datos (modo de prueba mientras se desarrolla).
 
-Menú inferior: Mapa, Mis reportes, Perfil. Menú de opciones: Acerca de, Cerrar sesión.
+Sin `google-services.json` el proyecto no compila. Se puede subir al repositorio para que el
+profesor pueda compilar la app.
 
 ## Idiomas
 Inglés (`values/`) y español (`values-es/`); se escoge según el idioma del celular.
-
-## Siguientes pasos
-Arquitectura MVVM completa, Firebase (login y reportes), servicio REST, GPS real y notificaciones.
 
 ## Cómo abrirlo
 1. Abrir la carpeta en Android Studio (Koala o superior).

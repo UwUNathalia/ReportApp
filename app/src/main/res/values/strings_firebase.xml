@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_auth_invalid_credentials">Incorrect email or password</string>
+    <string name="error_auth_user_not_found">There is no account with that email</string>
+    <string name="error_auth_email_in_use">That email is already registered</string>
+    <string name="error_auth_weak_password">The password is too weak</string>
+    <string name="error_network">No internet connection. Check your network and try again.</string>
+</resources>
