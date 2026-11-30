@@ -1,9 +1,9 @@
 package com.importantpeople.reportapp.di
 
 import com.importantpeople.reportapp.data.repository.AuthRepository
-import com.importantpeople.reportapp.data.repository.FakeReportRepository
 import com.importantpeople.reportapp.data.repository.FakeUserRepository
 import com.importantpeople.reportapp.data.repository.FirebaseAuthRepository
+import com.importantpeople.reportapp.data.repository.FirebaseReportRepository
 import com.importantpeople.reportapp.data.repository.ReportRepository
 import com.importantpeople.reportapp.data.repository.UserRepository
 
@@ -13,7 +13,7 @@ import com.importantpeople.reportapp.data.repository.UserRepository
  */
 object ServiceLocator {
     val authRepository: AuthRepository by lazy { FirebaseAuthRepository() }
-    val reportRepository: ReportRepository by lazy { FakeReportRepository() }
+    val reportRepository: ReportRepository by lazy { FirebaseReportRepository() }
     val userRepository: UserRepository by lazy {
         FakeUserRepository(authRepository, reportRepository)
     }
