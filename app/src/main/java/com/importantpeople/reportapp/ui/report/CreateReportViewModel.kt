@@ -9,6 +9,7 @@ import com.importantpeople.reportapp.data.model.Report
 import com.importantpeople.reportapp.data.model.ReportCategory
 import com.importantpeople.reportapp.data.model.Rewards
 import com.importantpeople.reportapp.data.repository.AuthRepository
+import com.importantpeople.reportapp.data.repository.GeocodingRepository
 import com.importantpeople.reportapp.data.repository.ReportRepository
 import com.importantpeople.reportapp.di.ServiceLocator
 import com.importantpeople.reportapp.util.ErrorMessages
@@ -39,7 +40,8 @@ data class CreateReportUiState(
 
 class CreateReportViewModel(
     private val reportRepository: ReportRepository = ServiceLocator.reportRepository,
-    private val authRepository: AuthRepository = ServiceLocator.authRepository
+    private val authRepository: AuthRepository = ServiceLocator.authRepository,
+    private val geocodingRepository: GeocodingRepository = ServiceLocator.geocodingRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CreateReportUiState())
@@ -52,6 +54,15 @@ class CreateReportViewModel(
         if (initialized) return
         initialized = true
         _uiState.update { it.copy(category = category, latitude = latitude, longitude = longitude) }
+        loadAddress(latitude, longitude)
+    }
+
+    /** Consumo del servicio REST: dirección a partir de las coordenadas. */
+    private fun loadAddress(latitude: Double, longitude: Double) {
+        viewModelScope.launch {
+            val address = geocodingRepository.getAddress(latitude, longitude)
+            _uiState.update { it.copy(address = address) }
+        }
     }
 
     fun onCategoryChange(category: ReportCategory) = _uiState.update { it.copy(category = category) }
