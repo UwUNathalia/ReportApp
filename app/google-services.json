@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:346030260673:android:4bef78fa5fc9bfceaeaf40",
+        "android_client_info": {
+          "package_name": "com.grupo3.reportapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbdoAd9E2m09NCm-k0fwuZB9tLD--CW4Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:346030260673:android:0ea141a028059458aeaf40",
         "android_client_info": {
           "package_name": "com.importantpeople.reportapp"

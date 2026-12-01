@@ -7,15 +7,15 @@ plugins {
 }
 
 android {
-    namespace = "com.importantpeople.reportapp"
+    namespace = "com.grupo3.reportapp"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.importantpeople.reportapp"
+        applicationId = "com.grupo3.reportapp"
         minSdk = 26
         targetSdk = 34
-        versionCode = 18
-        versionName = "0.18.0"
+        versionCode = 20
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
@@ -91,4 +91,5 @@ dependencies {
     implementation("com.google.android.gms:play-services-location:21.3.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
 }
