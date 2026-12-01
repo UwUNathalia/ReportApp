@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_permission">You do not have permission to do this. Sign in again.</string>
+    <string name="error_too_many_requests">Too many attempts. Wait a moment and try again.</string>
+</resources>
