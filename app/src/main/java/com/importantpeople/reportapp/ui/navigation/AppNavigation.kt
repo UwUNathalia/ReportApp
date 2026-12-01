@@ -40,6 +40,12 @@ fun AppNavigation(mainViewModel: MainViewModel = viewModel()) {
     var showAbout by rememberSaveable { mutableStateOf(false) }
     var showLogout by rememberSaveable { mutableStateOf(false) }
 
+    // Permiso de notificaciones (Android 13+). Se pide en el login y en el perfil,
+    // no en el mapa, para no chocar con el permiso de ubicación.
+    if (route in Routes.authRoutes || route == Routes.PROFILE) {
+        RequestNotificationPermission()
+    }
+
     Scaffold(
         topBar = {
             if (route != null && route !in Routes.authRoutes) {

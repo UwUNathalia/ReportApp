@@ -4,6 +4,7 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import com.importantpeople.reportapp.data.model.Report
+import com.importantpeople.reportapp.data.model.ReportStatus
 import com.importantpeople.reportapp.data.model.Rewards
 import com.importantpeople.reportapp.data.remote.FirestoreCollections
 import com.importantpeople.reportapp.data.remote.toFirestoreMap
@@ -16,13 +17,18 @@ import kotlinx.coroutines.tasks.await
 
 /**
  * Reportes guardados en Cloud Firestore. Se escuchan los cambios en tiempo real,
- * así el mapa y "Mis reportes" se actualizan solos.
+ * así el mapa y "Mis reportes" se actualizan solos y se detectan los cambios de estado.
  */
 class FirebaseReportRepository(
-    private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
+    private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
+    private val currentUserId: () -> String? = { null },
+    private val onStatusChanged: (Report) -> Unit = {}
 ) : ReportRepository {
 
     private val collection = db.collection(FirestoreCollections.REPORTS)
+
+    /** Último estado conocido de cada reporte, para saber cuándo cambia. */
+    private val knownStatuses = mutableMapOf<String, ReportStatus>()
 
     override fun observeReports(): Flow<List<Report>> = callbackFlow {
         val registration = collection.addSnapshotListener { snapshot, error ->
@@ -31,9 +37,24 @@ class FirebaseReportRepository(
                 trySend(emptyList())
                 return@addSnapshotListener
             }
-            trySend(snapshot.documents.mapNotNull { it.toReport() })
+            val reports = snapshot.documents.mapNotNull { it.toReport() }
+            notifyStatusChanges(reports)
+            trySend(reports)
         }
         awaitClose { registration.remove() }
+    }
+
+    /** Avisa cuando cambia el estado de uno de los reportes del usuario. */
+    @Synchronized
+    private fun notifyStatusChanges(reports: List<Report>) {
+        val myId = currentUserId()
+        reports.forEach { report ->
+            val previous = knownStatuses[report.id]
+            if (previous != null && previous != report.status && report.userId == myId) {
+                onStatusChanged(report)
+            }
+            knownStatuses[report.id] = report.status
+        }
     }
 
     override fun observeUserReports(userId: String): Flow<List<Report>> =

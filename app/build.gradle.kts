@@ -14,8 +14,8 @@ android {
         applicationId = "com.importantpeople.reportapp"
         minSdk = 26
         targetSdk = 34
-        versionCode = 15
-        versionName = "0.15.0"
+        versionCode = 17
+        versionName = "0.17.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
@@ -86,6 +86,9 @@ dependencies {
     // Servicio REST (Nominatim / OpenStreetMap) con Retrofit
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    // Ubicación GPS
+    implementation("com.google.android.gms:play-services-location:21.3.0")
 
     testImplementation("junit:junit:4.13.2")
 }

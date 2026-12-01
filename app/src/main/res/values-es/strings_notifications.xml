@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_name">Novedades de reportes</string>
+    <string name="notif_channel_desc">Confirmaciones y cambios de estado de tus reportes</string>
+    <string name="notif_sent_title">Reporte recibido</string>
+    <string name="notif_sent_text">¡Gracias por ayudar a tu ciudad! Ganaste %1$d puntos.</string>
+    <string name="notif_status_title">Tu reporte se actualizó</string>
+    <string name="notif_status_text">%1$s: nuevo estado \"%2$s\"</string>
+</resources>

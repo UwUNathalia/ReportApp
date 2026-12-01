@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.importantpeople.reportapp.R
 import com.importantpeople.reportapp.data.model.ReportCategory
+import com.importantpeople.reportapp.notifications.NotificationHelper
 import com.importantpeople.reportapp.util.Formatters
 import com.importantpeople.reportapp.util.ImageUtils
 import kotlinx.coroutines.Dispatchers
@@ -81,6 +82,7 @@ fun CreateReportScreen(
     LaunchedEffect(state.sentPoints) {
         val points = state.sentPoints ?: return@LaunchedEffect
         Toast.makeText(context, context.getString(R.string.form_sent, points), Toast.LENGTH_LONG).show()
+        NotificationHelper.showReportSent(context, points)
         viewModel.onSentHandled()
         onSent()
     }
