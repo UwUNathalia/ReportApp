@@ -13,7 +13,7 @@ class MapViewModel(
     repository: ReportRepository = ServiceLocator.reportRepository
 ) : ViewModel() {
 
-    /** Reportes que se dibujan como marcadores en el mapa. */
+    /** Reportes que se dibujan como marcadores (se actualizan en tiempo real). */
     val reports: StateFlow<List<Report>> = repository.observeReports()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -24,6 +24,10 @@ class MapViewModel(
         private set
     var lastZoom: Double = MapDefaults.ZOOM
         private set
+
+    /** Para centrar en el usuario y pedir el permiso solo la primera vez. */
+    var hasCenteredOnUser = false
+    var askedForPermission = false
 
     fun saveCamera(latitude: Double, longitude: Double, zoom: Double) {
         lastLatitude = latitude

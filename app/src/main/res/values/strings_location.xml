@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location_denied">Without location permission the map uses the city center</string>
+    <string name="location_unavailable">Location not available. Turn on GPS and try again.</string>
+</resources>
