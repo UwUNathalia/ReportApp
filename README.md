@@ -4,7 +4,7 @@ Aplicación Android (Kotlin + Jetpack Compose) para que los ciudadanos reporten 
 infraestructura urbana (huecos, basura, alumbrado dañado) con foto y ubicación GPS, ganen puntos e
 insignias y sigan el estado de sus reportes.
 
-**Equipo – Important People .\_.**
+**Equipo de trabajo**
 - Luna Natalia Ruiz Gonzalez
 - Logan Alejandro Diaz Casas
 - Nicolas Moreno Fonseca

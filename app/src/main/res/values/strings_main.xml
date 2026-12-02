@@ -13,7 +13,7 @@
 
     <string name="logout_title">Sign out</string>
     <string name="logout_message">Do you want to sign out of Report App?</string>
-    <string name="about_message">Report App helps citizens report urban infrastructure problems.\n\nTeam Important People:\n• Luna Natalia Ruiz Gonzalez\n• Logan Alejandro Diaz Casas\n• Nicolas Moreno Fonseca</string>
+    <string name="about_message">Report App helps citizens report urban infrastructure problems.\n\nTeam:\n• Luna Natalia Ruiz Gonzalez\n• Logan Alejandro Diaz Casas\n• Nicolas Moreno Fonseca</string>
 
     <string name="my_reports_empty">You have not created any reports yet.</string>
     <string name="profile_placeholder">Your points and badges will appear here.</string>
